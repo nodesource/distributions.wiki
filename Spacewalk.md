@@ -1,6 +1,6 @@
 [Spacewalk](https://spacewalkproject.github.io/) is an open source Linux systems management solution.
 
-# CentOS 7 and Spacewalk
+# Enterprise Linux and Spacewalk
 
 If after running the installer for Enterprise Linux based distributions the repository is not available under `yum repolist`:
 
