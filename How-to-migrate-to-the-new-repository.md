@@ -17,7 +17,7 @@ echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.co
 Now, to install node.js, all you need to do is run
 
 ```bash
-apt-get update
-apt-get install -y nodejs
+sudo apt-get update
+sudo apt-get install -y nodejs
 ```
 
