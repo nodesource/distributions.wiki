@@ -8,7 +8,7 @@ rm /etc/apt/sources.list.d/nodesource.list
 ```
 To set up the new repository, follow these instructions
 ```bash
-$NODE_MAJOR=18
+NODE_MAJOR=18
 sudo apt-get update
 sudo apt-get install -y ca-certificates curl gnupg
 curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
