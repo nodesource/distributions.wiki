@@ -28,10 +28,10 @@ rpm --import /etc/pki/rpm-gpg/NODESOURCE-NSOLID-GPG-SIGNING-KEY-EL
 reposync -g --repoid=nodesource-nodejs -p /var/rpm/
 ```
 
-3. You can find now all the RPM packages on `/var/rpm/` and create the repo
+3. You can find now all the RPM packages on `/var/rpm/nodesource-nodejs` and create the repo
 ```
-cd /var/rpm
-createrepo_c --database . --checksum sha
+cd /var/rpm/nodesource-nodejs
+createrepo_c --database .
 ```
 
 4. Publish it on your own HTTP server
@@ -65,9 +65,10 @@ EOF
 reposync -g --repoid=nodesource-nodejs -p /var/rpm/
 ```
 
-4. You can find now all the RPM packages on `/var/rpm/` and create the repo
+4. You can find now all the RPM packages on `/var/rpm/nodesource-nodejs` and create the repo
 ```
-createrepo_c --database . --checksum sha
+cd /var/rpm/nodesource-nodejs
+createrepo_c --database .
 ```
 
 5. Publish it on your own HTTP server
