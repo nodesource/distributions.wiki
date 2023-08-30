@@ -31,7 +31,7 @@ reposync -g --repoid=nodesource-nodejs -p /var/rpm/
 3. You can find now all the RPM packages on `/var/rpm/` and create the repo
 ```
 cd /var/rpm
-createrepo --database . --checksum sha
+createrepo_c --database . --checksum sha
 ```
 
 4. Publish it on your own HTTP server
@@ -67,7 +67,7 @@ reposync -g --repoid=nodesource-nodejs -p /var/rpm/
 
 4. You can find now all the RPM packages on `/var/rpm/` and create the repo
 ```
-createrepo --database . --checksum sha
+createrepo_c --database . --checksum sha
 ```
 
 5. Publish it on your own HTTP server
