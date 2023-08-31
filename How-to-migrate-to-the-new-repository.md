@@ -1,45 +1,77 @@
-### Important information
-We would like to inform you that **we will no longer release new versions in the old repository**. From now on, all future updates and releases will be made using the new repository. In order to facilitate this transition, certain configurations will need to be adjusted accordingly. We believe this change will streamline our development process and ensure a more efficient distribution of updates. We appreciate your understanding and cooperation during this transition.
+# Repository Update Guide
 
+## 🚨 Announcement
 
-## Debian Configuration Guide
+We wish to notify our users that **we will no longer release new versions in the previous repository**. Commencing immediately, all future updates and versions will be published to the new repository. This move aims to enhance our development pipeline and ensure smoother updates' distribution. For a seamless transition, users will need to adjust certain configurations. We're grateful for your continued trust and cooperation.
 
-1. Delete the configuration files from the previous repository
-```bash
-rm /etc/apt/keyrings/nodesource.gpg
-rm /etc/apt/sources.list.d/nodesource.list
-```
+---
 
-2. Setup the new repository
-```bash
-NODE_MAJOR=18
-sudo apt-get update
-sudo apt-get install -y ca-certificates curl gnupg
-mkdir -p /etc/apt/keyrings
-curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
-echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_${NODE_MAJOR}.x nodistro main" | sudo tee /etc/apt/sources.list.d/nodesource.list
-```
+## 🛠 Configuration Steps:
 
-3. Now, to install Node.js, all you need to do is run
-```bash
-sudo apt-get update
-sudo apt-get install -y nodejs
-```
+### Debian Systems:
 
-## RPM Configuration Guide
+1. **Remove Old Repository Configurations**:
 
-1. Delete the configuration files from the previous repository.
-```bash
-rm /etc/yum.repos.d/nodesource*.repo
-```
+    ```bash
+    # Remove the GPG keyring file associated with the old repository
+    sudo rm /etc/apt/keyrings/nodesource.gpg
+    # Remove the old repository's list file
+    sudo rm /etc/apt/sources.list.d/nodesource.list
+    ```
 
-2. Setup the new repository, follow these instructions
-```bash
-NODE_MAJOR=18
-sudo yum install https://rpm.nodesource.com/pub_${NODE_MAJOR}.x/nodistro/repo/nodesource-release-nodistro-1.noarch.rpm -y
-```
+2. **Initialize the New Repository**:
 
-3. Now, to install Node.js, all you need to do is run
-```bash
-sudo yum install nodejs -y
-```
+    ```bash
+    # Define the desired Node.js major version
+    NODE_MAJOR=18
+    # Update local package index
+    sudo apt-get update
+    # Install necessary packages for downloading and verifying new repository information
+    sudo apt-get install -y ca-certificates curl gnupg
+    # Create a directory for the new repository's keyring, if it doesn't exist
+    mkdir -p /etc/apt/keyrings
+    # Download the new repository's GPG key and save it in the keyring directory
+    curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
+    # Add the new repository's source list with its GPG key for package verification
+    echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_${NODE_MAJOR}.x nodistro main" | sudo tee /etc/apt/sources.list.d/nodesource.list
+    ```
+
+3. **Install Node.js**:
+
+    ```bash
+    # Update local package index to recognize the new repository
+    sudo apt-get update
+    # Install Node.js from the new repository
+    sudo apt-get install -y nodejs
+    ```
+
+---
+
+### RPM-Based Systems:
+
+1. **Remove Old Repository Configurations**:
+
+    ```bash
+    # Remove the old repository's configuration files
+    sudo rm /etc/yum.repos.d/nodesource*.repo
+    ```
+
+2. **Initialize the New Repository**:
+
+    ```bash
+    # Define the desired Node.js major version
+    NODE_MAJOR=18
+    # Install the new repository's RPM package
+    sudo yum install https://rpm.nodesource.com/pub_${NODE_MAJOR}.x/nodistro/repo/nodesource-release-nodistro-1.noarch.rpm -y
+    ```
+
+3. **Install Node.js**:
+
+    ```bash
+    # Install Node.js from the new repository
+    sudo yum install nodejs -y
+    ```
+
+---
+
+Thank you for your patience and understanding during this change. Should you need further assistance, feel free to contact our support team.
