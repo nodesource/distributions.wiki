@@ -1,7 +1,7 @@
 # How to Create a Repository Mirror
 
 ## Introduction
-While our former webserver allowed direct navigation and file downloads, our shift to an object storage system meant the loss of folder listing capability. For those looking to set up mirrors of our packages, this guide is for you. Though we advocate for using our repositories over direct file downloads, understanding the path format for various Node.js versions will be crucial for those who choose the latter. For more on this, jump to [Understanding the NodeSource Distribution Server Path Format](#understanding-the-nodesource-distribution-server-path-format).
+While our former webserver allowed direct navigation and file downloads, our shift to an object storage system meant the loss of folder listing capability. For those looking to set up mirrors of our packages, this guide is for you. Though we advocate for using our repositories over direct file downloads, understanding the path format for various Node.js versions will be crucial for those who choose the latter. For more on this, jump to [Deciphering the NodeSource Distribution Server Path Format](#Deciphering the NodeSource Distribution Server Path Format).
 
 ## Setting Up an RPM Mirror
 
