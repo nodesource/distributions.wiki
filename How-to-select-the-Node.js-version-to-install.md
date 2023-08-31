@@ -1,18 +1,38 @@
-With the new repository, we give people the ability to choose which version of node.js they want to install. 
+With our newly updated repository, users now have the flexibility to select a specific version of Node.js to install, empowering them to cater their development environments to their precise needs.
 
-We assume that the repository is already configured and working.
+**Pre-requisite**: Ensure your system's repository settings have been appropriately configured to use the new repository.
 
-## Debian Instructions
+---
 
-We need to list the versions we have available in the repository. This is done by running
-```bash
-apt-cache policy nodejs
-```
-Select the version that you want to install and run
-```bash
-apt-get install nodejs=<version>
-```
-For example
-```bash
-apt-get install nodejs=18.16.0-1nodesource1
-```
+### Instructions for Debian Systems:
+
+1. **List Available Node.js Versions**:
+
+    Before installing Node.js, you might want to see which versions are available in the repository. 
+
+    ```bash
+    # Display available versions of Node.js from the repository
+    apt-cache policy nodejs
+    ```
+
+2. **Choose and Install a Specific Node.js Version**:
+
+    Once you've decided on a version, you can install it using the following command, replacing `<version>` with your chosen version:
+
+    ```bash
+    # Install a specific version of Node.js. Replace '<version>' with the desired version number
+    apt-get install nodejs=<version>
+    ```
+
+    **Example**:
+
+    If you wish to install version `18.16.0-1nodesource1` of Node.js:
+
+    ```bash
+    # Install Node.js version 18.16.0-1nodesource1
+    apt-get install nodejs=18.16.0-1nodesource1
+    ```
+
+---
+
+Thank you for choosing our repository for your Node.js needs. Should you require further guidance, do not hesitate to reach out.
