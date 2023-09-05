@@ -29,7 +29,7 @@ We wish to notify our users that **we will no longer release new versions in the
     # Install necessary packages for downloading and verifying new repository information
     sudo apt-get install -y ca-certificates curl gnupg
     # Create a directory for the new repository's keyring, if it doesn't exist
-    mkdir -p /etc/apt/keyrings
+    sudo mkdir -p /etc/apt/keyrings
     # Download the new repository's GPG key and save it in the keyring directory
     curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
     # Add the new repository's source list with its GPG key for package verification
