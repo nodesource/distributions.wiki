@@ -35,4 +35,36 @@ With our newly updated repository, users now have the flexibility to select a sp
 
 ---
 
+### Instructions for RPM Systems:
+    > You must have the repo installed -> `sudo yum install https://rpm.nodesource.com/pub_20.x/nodistro/repo/nodesource-release-nodistro-1.noarch.rpm -y`, change the version `pub_20` as needed.
+ 
+1. **List Available Node.js Versions**:
+
+    Before installing Node.js, you might want to see which versions are available in the repository. 
+
+    **yum Example**:
+    ```bash
+    yum --showduplicates --repoid=nodesource-nodejs list nodejs
+    ```
+
+    **dnf Example**:
+    ```bash
+    dnf repository-packages nodesource-nodejs list --showduplicates
+    ```
+
+2. **Choose and Install a Specific Node.js Version**:
+    Once you've decided on a version, you can install it using the following command, replacing `<version>` with your chosen version:
+
+    ```
+    yum install nodejs-<version>-1nodesource
+    ```
+
+    **Example**:
+
+    ```bash
+    yum install nodejs-20.7.0-1nodesource
+    ```
+
+---
+
 Thank you for choosing our repository for your Node.js needs. Should you require further guidance, do not hesitate to reach out.
