@@ -56,13 +56,13 @@ With our newly updated repository, users now have the flexibility to select a sp
     Once you've decided on a version, you can install it using the following command, replacing `<version>` with your chosen version:
 
     ```
-    yum install nodejs-<version>-1nodesource
+    yum install nodejs-<version>-1nodesource --setopt=nodesource-nodejs.module_hotfixes=1 -y
     ```
 
     **Example**:
 
     ```bash
-    yum install nodejs-20.7.0-1nodesource
+    yum install nodejs-20.7.0-1nodesource --setopt=nodesource-nodejs.module_hotfixes=1 -y
     ```
 
 ---
