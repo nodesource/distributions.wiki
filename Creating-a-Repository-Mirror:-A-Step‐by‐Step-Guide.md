@@ -107,13 +107,13 @@ Configure the needed keys and generate a mirror from NodeSource:
 
 ```bash
 # Retrieve and save the NodeSource GPG key
-curl -fsSL https://apt.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
+curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
 
 # Add the key to the list of trusted keys
 gpg --no-default-keyring --keyring /etc/apt/keyrings/nodesource.gpg --export | gpg --no-default-keyring --keyring trustedkeys.gpg --import
 
 # Establish a mirror titled "nodesource-distributions" for Node.js 20.x (or modify for your desired version)
-aptly -keyring=/etc/apt/keyrings/nodesource.gpg mirror create nodesource-distributions https://apt.nodesource.com/node_20.x nodistro main
+aptly -keyring=/etc/apt/keyrings/nodesource.gpg mirror create nodesource-distributions https://deb.nodesource.com/node_20.x nodistro main
 ```
 
 ### **3. Updating the Mirror**
