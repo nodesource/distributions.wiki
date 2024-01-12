@@ -1,10 +1,9 @@
 With our newly updated repository, users now have the flexibility to select a specific version of Node.js to install, empowering them to cater their development environments to their precise needs.
 
-**Pre-requisite**: Ensure your system's repository settings have been appropriately configured to use the new repository.
-
 ---
 
 ### Instructions for Debian Systems:
+   > You must have the repo installed -> `curl -fsSL https://deb.nodesource.com/setup_18.x | bash -`, change the version `18.x` as needed.
 
 1. **List Available Node.js Versions**:
 
