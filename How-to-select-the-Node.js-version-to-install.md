@@ -35,7 +35,7 @@ With our newly updated repository, users now have the flexibility to select a sp
 ---
 
 ### Instructions for RPM Systems:
-   > You must have the repo installed -> `curl -fsSL https://deb.nodesource.com/setup_20.x | bash -`, change the version `20.x` as needed.
+   > You must have the repo installed -> `curl -fsSL https://rpm.nodesource.com/setup_20.x | bash -`, change the version `20.x` as needed.
  
 1. **List Available Node.js Versions**:
 
