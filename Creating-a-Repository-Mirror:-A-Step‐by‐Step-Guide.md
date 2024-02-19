@@ -1,7 +1,7 @@
-## Introduction
+# Introduction
 While our former webserver supported direct browsing and file downloading, transitioning to an object storage system removed our folder listing feature.  If you're interested in mirroring our packages, this guide is tailor-made for you! Though we encourage using our repositories over direct file downloads, knowing how to decipher the path format for various Node.js versions is essential for those preferring the latter. Dive into [Deciphering the NodeSource Distribution Server Path Format](#deciphering-the-nodesource-distribution-server-path-format) for insights.
 
-## Setting Up an RPM Mirror 🛠️
+# Setting Up an RPM Mirror 🛠️
 
 ### For Node.js Version >=16x
 
@@ -82,9 +82,8 @@ While our former webserver supported direct browsing and file downloading, trans
 5. **Publish**:
    Host the files on your HTTP server.
 
-## Setting Up a DEB Mirror 📦
----
-### **Using Aptly**
+# Setting Up a DEB Mirror 📦
+## **Using Aptly**
 
 ### **1. Install aptly**
 
@@ -155,9 +154,8 @@ Prior to providing access to your mirrored packages, generate a snapshot and pub
     ```
 ---
 > 📚 **Further Reading**: For more details and advanced configurations, consult the [official aptly documentation](https://www.aptly.info/doc/overview/).
----
 
-### **Using jFrog Artifactory**
+## **Using jFrog Artifactory**
 
 1. Create a new Remote Repository for debian `Nodesource`
 
@@ -192,9 +190,9 @@ deb [trusted=yes signed-by=/usr/share/keyrings/nodesource.gpg] https://MyjfrogRe
 
 ---
 
-## Deciphering the NodeSource Distribution Server Path Format
+# Deciphering the NodeSource Distribution Server Path Format
 
-### Node.js Version 16 and Later:
+## Node.js Version 16 and Later:
 
 - **Example URL**: [🔗 Node.js v16 RPM Package](https://rpm.nodesource.com/pub_16.x/nodistro/nodejs/x86_64/nodejs-16.20.2-1nodesource.x86_64.rpm)
   
@@ -210,7 +208,7 @@ deb [trusted=yes signed-by=/usr/share/keyrings/nodesource.gpg] https://MyjfrogRe
   
   - **📄 nodejs-16.20.2-1nodesource.x86_64.rpm**: In this case, `16.20.2` highlights the specific Node.js version.
 
-### Node.js Version 14:
+## Node.js Version 14:
 
 - **Example URL**: [🔗 Node.js v14 RPM Package](https://rpm.nodesource.com/pub_14.x/fc/36/x86_64/nodejs-14.21.3-1nodesource.x86_64.rpm)
   
