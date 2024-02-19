@@ -157,25 +157,25 @@ Prior to providing access to your mirrored packages, generate a snapshot and pub
 
 ## **Using jFrog Artifactory**
 
-1. Create a new Remote Repository for debian `Nodesource`
+### Create a new Remote Repository
+1. Create a Remote repository and select debian as package type
+2. Define the repository name `Nodesource`
+3. Specify the remote URL `https://deb.nodesource.com/node_20.x/`
+4. Define Include Patterns `**`
 
-2. Configure the repository key name `Nodesource`.
+### Important Settings
+1. Define repository layout as `simple-default`
+2. Disable `List Remote folder items`
 
-3. Configure the remote repository URL, in this case `https://deb.nodesource.com/node_20.x/`
+![image](https://github.com/nodesource/distributions/assets/55195249/5c05800f-819f-44d3-8a2f-614c19fcf986)
 
-4. Define Include Patterns.
+3.Configure advanced settings, and disable any related feature to listing directories, because currently our repo does not support folder listing.
 
-![image](https://github.com/nodesource/distributions/assets/55195249/e308b53e-3052-4995-a007-ffd51c914085)
+![image](https://github.com/nodesource/distributions/assets/55195249/b8d98cd0-2892-4eeb-b532-040b756235ba)
 
-5. General settings, define repository layout and disable remote folder listing.
 
-![image](https://github.com/nodesource/distributions/assets/55195249/5f0a29c0-71ab-491a-9825-f4c42c20d5bc)
+### Repo configuration example
 
-6. Configure advanced settings, since our repository does not allow any kind of folder listing, is wise to disable any related feature.
-
-![image](https://github.com/nodesource/distributions/assets/55195249/dd9091a4-ae22-4ea8-8a48-7f80830e6314)
-
-7. Configure the repo in the client
 ```sh
 # Import Nodesource gpg key
 mkdir -p /usr/share/keyrings
@@ -183,6 +183,9 @@ curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dea
 
 # Configure jFrog repo on `sources.list`
 deb [trusted=yes signed-by=/usr/share/keyrings/nodesource.gpg] https://MyjfrogRepo.io/artifactory/Nodesource nodistro main
+
+# Install nsolid or nodejs
+apt-get update && apt-get install nodejs
 ```
 
 ---
