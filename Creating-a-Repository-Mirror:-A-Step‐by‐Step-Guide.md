@@ -157,13 +157,13 @@ Prior to providing access to your mirrored packages, generate a snapshot and pub
 
 ## **Using jFrog Artifactory**
 
-### Create a new Remote Repository
+### 1. Create a new Remote Repository
 1. Create a Remote repository and select debian as package type
 2. Define the repository name `Nodesource`
 3. Specify the remote URL `https://deb.nodesource.com/node_20.x/`
 4. Define Include Patterns `**`
 
-### Important Settings
+### 2. Important Settings
 1. Define repository layout as `simple-default`
 2. Disable `List Remote folder items`
 
@@ -174,7 +174,7 @@ Prior to providing access to your mirrored packages, generate a snapshot and pub
 ![image](https://github.com/nodesource/distributions/assets/55195249/b8d98cd0-2892-4eeb-b532-040b756235ba)
 
 
-### Repo configuration example
+### 3. Repo configuration example
 
 ```sh
 # Import Nodesource gpg key
