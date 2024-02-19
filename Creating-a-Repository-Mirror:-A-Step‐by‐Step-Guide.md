@@ -84,6 +84,8 @@ While our former webserver supported direct browsing and file downloading, trans
 
 ## Setting Up a DEB Mirror 📦
 
+### **Using Aptly**
+
 ### **1. Install aptly**
 
 Kick off by ensuring `aptly` is on your system:
@@ -151,12 +153,42 @@ Prior to providing access to your mirrored packages, generate a snapshot and pub
     # Activate the aptly server, granting access to the repository
     aptly serve
     ```
-
+---
+> 📚 **Further Reading**: For more details and advanced configurations, consult the [official aptly documentation](https://www.aptly.info/doc/overview/).
 ---
 
-> 📚 **Further Reading**: For more details and advanced configurations, consult the [official aptly documentation](https://www.aptly.info/doc/overview/).
+### **Using jFrog Artifactory**
 
-Of course! Let's improve the layout and readability with emojis and a cleaner structure:
+1. Create a new Remote Repository for debian `Nodesource`
+
+2. Configure the repository key name `Nodesource`.
+
+3. Configure the remote repository URL, in this case `https://deb.nodesource.com/node_20.x/`
+
+4. Define Include Patterns.
+
+![image](https://github.com/nodesource/distributions/assets/55195249/e308b53e-3052-4995-a007-ffd51c914085)
+
+5. General settings, define repository layout and disable remote folder listing.
+
+![image](https://github.com/nodesource/distributions/assets/55195249/5f0a29c0-71ab-491a-9825-f4c42c20d5bc)
+
+6. Configure advanced settings, since our repository does not allow any kind of folder listing, is wise to disable any related feature.
+
+![image](https://github.com/nodesource/distributions/assets/55195249/dd9091a4-ae22-4ea8-8a48-7f80830e6314)
+
+7. Configure the repo in the client
+```sh
+# Import Nodesource gpg key
+mkdir -p /usr/share/keyrings
+curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /usr/share/keyrings/nodesource.gpg
+
+# Configure jFrog repo on `sources.list`
+deb [trusted=yes signed-by=/usr/share/keyrings/nodesource.gpg] https://MyjfrogRepo.io/artifactory/Nodesource nodistro main
+```
+
+---
+> 📚 **Further Reading**: For more details and advanced configurations, consult the [official jFrog documentation](https://jfrog.com/help/r/jfrog-artifactory-documentation/remote-repositories).
 
 ---
 
