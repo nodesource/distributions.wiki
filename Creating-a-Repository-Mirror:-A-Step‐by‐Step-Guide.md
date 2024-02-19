@@ -83,7 +83,7 @@ While our former webserver supported direct browsing and file downloading, trans
    Host the files on your HTTP server.
 
 ## Setting Up a DEB Mirror 📦
-
+---
 ### **Using Aptly**
 
 ### **1. Install aptly**
