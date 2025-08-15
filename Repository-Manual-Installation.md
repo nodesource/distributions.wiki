@@ -63,15 +63,26 @@ However, if you prefer a manual approach or wish to understand the process in de
 
     ```bash
     # Define the desired Node.js major version
-    NODE_MAJOR=18
+    NODE_VERSION=21.x
+    SYS_ARCH=$(uname -m)
     # Install the new repository's RPM package
-    sudo yum install https://rpm.nodesource.com/pub_${NODE_MAJOR}.x/nodistro/repo/nodesource-release-nodistro-1.noarch.rpm -y
+    NODEJS_REPO_CONTENT="[nodesource-nodejs]
+    name=Node.js Packages for Linux RPM based distros - $SYS_ARCH
+    baseurl=https://rpm.nodesource.com/pub_${NODE_VERSION}/nodistro/nodejs/$SYS_ARCH
+    priority=9
+    enabled=1
+    gpgcheck=1
+    gpgkey=https://rpm.nodesource.com/gpgkey/ns-operations-public.key
+    module_hotfixes=1"
+    # Write Node.js repository content
+    echo "$NODEJS_REPO_CONTENT" | tee /etc/yum.repos.d/nodesource-nodejs.repo > /dev/null
     ```
 
 3. **Install Node.js**:
 
     ```bash
     # Install Node.js from the new repository
+    sudo yum update -y
     sudo yum install nodejs -y
     ```
 
