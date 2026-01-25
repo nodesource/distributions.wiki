@@ -1,0 +1,1 @@
+# Remove the GPG keyring file associated with the old repository sudo rm /etc/apt/keyrings/nodesource.gpg # Remove the old repository's list file sudo rm /etc
