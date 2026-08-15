@@ -1,13 +1,4 @@
-## 🚨 Announcement
-
-We wish to notify our users that we will no longer release new versions in the previous repository. Commencing immediately, all future updates and versions will be published to the new repository. This move aims to enhance our development pipeline and ensure smoother updates' distribution. For a seamless transition, users will need to adjust certain configurations. We're grateful for your continued trust and cooperation.
-
-
-## ⚡ Simplified Installation Using Scripts:
-For a more straightforward and convenient installation, we highly recommend using the scripts available in the main README of the repository. These scripts automate the migration process, making it more efficient and less prone to errors.
-
-However, if you prefer a manual approach or wish to understand the process in detail, the following guide is available:
----
+https://github.com/nodesource/distributions.wiki.git
 
 ## 🛠 Configuration Steps:
 
